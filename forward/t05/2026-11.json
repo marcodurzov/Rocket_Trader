@@ -1,0 +1,84 @@
+{
+  "execution_rule": "weights take effect at the next session open after signal_session",
+  "experiment_id": "T05-ALLOC-MONTHLY-v0.1",
+  "month_end_close": {
+    "DIA": 507.43,
+    "EEM": 59.76,
+    "EFA": 100.43,
+    "GLD": 332.15,
+    "IWM": 273.6,
+    "QQQ": 658.15,
+    "SPY": 732.92,
+    "TLT": 81.18
+  },
+  "orders_enabled": false,
+  "orders_submitted": 0,
+  "record_version": "t05-forward-shadow-v0.1",
+  "recorded_at_utc": "2026-12-02T12:33:58.470222+00:00",
+  "sha256_of_record_without_hash": "60a8bb9e17d064d88f7c4343747096d73cd819000fb402d89e6fd9e0ecab82ae",
+  "signal_month": "2026-11",
+  "signal_session_utc": "2026-11-30T05:00:00+00:00",
+  "source": "ALPACA_SIP",
+  "target_weights": {
+    "dual_momentum_top3_12_1": {
+      "DIA": 0.0,
+      "EEM": 0.3333333333,
+      "EFA": 0.0,
+      "GLD": 0.0,
+      "IWM": 0.3333333333,
+      "QQQ": 0.3333333333,
+      "SPY": 0.0,
+      "TLT": 0.0
+    },
+    "equal_weight_monthly": {
+      "DIA": 0.125,
+      "EEM": 0.125,
+      "EFA": 0.125,
+      "GLD": 0.125,
+      "IWM": 0.125,
+      "QQQ": 0.125,
+      "SPY": 0.125,
+      "TLT": 0.125
+    },
+    "inverse_vol_63d": {
+      "DIA": 0.1432233045,
+      "EEM": 0.0768102879,
+      "EFA": 0.143196082,
+      "GLD": 0.0948168857,
+      "IWM": 0.118364118,
+      "QQQ": 0.0793169322,
+      "SPY": 0.123461068,
+      "TLT": 0.2208113218
+    },
+    "sma210_trend_equal_weight": {
+      "DIA": 0.125,
+      "EEM": 0.0,
+      "EFA": 0.0,
+      "GLD": 0.0,
+      "IWM": 0.0,
+      "QQQ": 0.0,
+      "SPY": 0.125,
+      "TLT": 0.0
+    },
+    "sma210_trend_inverse_vol": {
+      "DIA": 0.1432233045,
+      "EEM": 0.0,
+      "EFA": 0.0,
+      "GLD": 0.0,
+      "IWM": 0.0,
+      "QQQ": 0.0,
+      "SPY": 0.123461068,
+      "TLT": 0.0
+    },
+    "vol_target_equal_weight_10pct": {
+      "DIA": 0.0688288547,
+      "EEM": 0.0688288547,
+      "EFA": 0.0688288547,
+      "GLD": 0.0688288547,
+      "IWM": 0.0688288547,
+      "QQQ": 0.0688288547,
+      "SPY": 0.0688288547,
+      "TLT": 0.0688288547
+    }
+  }
+}
