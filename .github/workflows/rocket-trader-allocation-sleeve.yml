@@ -13,6 +13,9 @@ on:
     paths:
       - "rocket_trader_allocation_executor.py"
       - "rocket_trader_allocation_executor_test.py"
+      - "rocket_trader_signals_emit.py"
+      - "rocket_trader_signals_emit_test.py"
+      - "mdv_signal.py"
       - ".github/workflows/rocket-trader-allocation-sleeve.yml"
   schedule:
     # Days 1-5 of each month at 15:05 UTC (after the US open); re-runs are idempotent per day.
@@ -37,7 +40,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt -r requirements-alpaca.txt -r requirements-yahoo.txt
-      - run: python -m unittest -v rocket_trader_allocation_executor_test.py
+      - run: python -m unittest -v rocket_trader_allocation_executor_test.py rocket_trader_signals_emit_test.py
 
   sleeve:
     if: github.event_name != 'pull_request'
@@ -78,8 +81,10 @@ jobs:
           mkdir -p forward/sleeve
           [[ -e "$f" ]] && { echo "exists"; exit 0; }
           printf '%s\n' "$line" | python3 -c 'import json,sys; d=json.loads(sys.stdin.read()); d["main_sha"]="'"${GITHUB_SHA}"'"; print(json.dumps(d, indent=2, sort_keys=True))' > "$f"
-          git add "$f"
-          git commit --quiet -m "Record allocation sleeve run (${GITHUB_SHA::8})"
+          # Shared MDV contract: sealed mdv-signal-v1 (INFO/DESCRIPTIVE) in results/signals/.
+          python3 "$GITHUB_WORKSPACE/rocket_trader_signals_emit.py" --summary-log "$GITHUB_WORKSPACE/executor.log" --root .
+          git add "$f" results/signals
+          git commit --quiet -m "Record allocation sleeve run and mdv-signal (${GITHUB_SHA::8})"
           git push --quiet origin forward-evidence
       - uses: actions/upload-artifact@v4
         if: always()
