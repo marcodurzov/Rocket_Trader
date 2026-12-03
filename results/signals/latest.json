@@ -1,0 +1,58 @@
+{
+ "schema": "mdv-signal-v1-bundle",
+ "generated_utc": "2026-12-03T13:53:14+00:00",
+ "signals": [
+  {
+   "schema": "mdv-signal-v1",
+   "engine": "rocket-trader",
+   "domain": "bolsa",
+   "market": "etf_trend_inverse_vol_sleeve",
+   "event": {
+    "id": "sleeve-sma210_trend_inverse_vol-2026-11",
+    "name": "Monthly ETF trend sleeve, signal 2026-11",
+    "starts_at": "2026-11-30T05:00:00+00:00"
+   },
+   "action": "INFO",
+   "selection": {
+    "strategy": "sma210_trend_inverse_vol",
+    "planned_orders": [
+     {
+      "symbol": "DIA",
+      "side": "buy",
+      "notional_usd": "7.73",
+      "qty": null
+     },
+     {
+      "symbol": "SPY",
+      "side": "buy",
+      "notional_usd": "6.66",
+      "qty": null
+     }
+    ]
+   },
+   "stake_guidance": {},
+   "metrics": {
+    "sleeve_equity_usd": 54.0,
+    "planned_buy_usd": 14.39,
+    "cash_share_after_plan": 0.7335,
+    "mode": "DRY_RUN",
+    "submitted": 0
+   },
+   "evidence": {
+    "status": "DESCRIPTIVE",
+    "method": "deterministic T05 rule output; drawdown overlay, no return edge",
+    "ref": "ROCKET_TRADER_HANDOFF.md §9 (T05-HIST run 45819942795: drawdown-control pass 2005-2016; forward shadow pending); RESEARCH_T05_FORWARD_SHADOW_PREREGISTRATION_v0_1.md"
+   },
+   "risk": {
+    "level": "medio",
+    "notes": "Paper only; trend filters lag at turning points and can underperform buy-and-hold for years; not investment advice."
+   },
+   "summary": "Estado mensual del sleeve de tendencia (Paper). Informativo, no es recomendación.",
+   "supersedes": null,
+   "created_at": "2026-12-03T13:53:14+00:00",
+   "expires_at": "2027-01-04T05:00:00+00:00",
+   "signal_id": "ba647d670d4d0521",
+   "sealed_sha256": "73c12fcf1f58267061fbd0c175f01ea37c64614d96d1d493a7ced434d9b8c65e"
+  }
+ ]
+}

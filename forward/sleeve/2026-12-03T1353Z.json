@@ -1,0 +1,28 @@
+{
+  "blocked_by": [
+    "MODE_NOT_PAPER_EXECUTE",
+    "NO_VALID_APPROVAL_REFERENCE"
+  ],
+  "main_sha": "579b38d4a1c5b88fcbab418197c73a11f2fa725e",
+  "mode": "DRY_RUN",
+  "planned": [
+    {
+      "notional_usd": "7.73",
+      "qty": null,
+      "side": "buy",
+      "symbol": "DIA"
+    },
+    {
+      "notional_usd": "6.66",
+      "qty": null,
+      "side": "buy",
+      "symbol": "SPY"
+    }
+  ],
+  "result": "DRY_RUN",
+  "signal_session_utc": "2026-11-30T05:00:00+00:00",
+  "sleeve_cash_usd": "54.00",
+  "sleeve_equity_usd": "54.00",
+  "strategy": "sma210_trend_inverse_vol",
+  "submitted": 0
+}
