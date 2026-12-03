@@ -1,6 +1,6 @@
 {
  "schema": "mdv-signal-v1-bundle",
- "generated_utc": "2026-12-03T13:53:14+00:00",
+ "generated_utc": "2026-12-03T17:12:34+00:00",
  "signals": [
   {
    "schema": "mdv-signal-v1",
@@ -49,10 +49,10 @@
    },
    "summary": "Estado mensual del sleeve de tendencia (Paper). Informativo, no es recomendación.",
    "supersedes": null,
-   "created_at": "2026-12-03T13:53:14+00:00",
+   "created_at": "2026-12-03T17:12:34+00:00",
    "expires_at": "2027-01-04T05:00:00+00:00",
    "signal_id": "ba647d670d4d0521",
-   "sealed_sha256": "73c12fcf1f58267061fbd0c175f01ea37c64614d96d1d493a7ced434d9b8c65e"
+   "sealed_sha256": "a909daf388e4f5139a2e1a457b7b8b1ff3c09ab4b8b6ef3ab6e1fcd61c7a2e41"
   }
  ]
 }
