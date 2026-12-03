@@ -246,3 +246,32 @@ Each entry: date, owner, PR/run IDs, what was tried, exact result, decision, and
 - **Sleeve evidence log (this PR):** each sleeve run appends its public summary (no order IDs) to `forward-evidence/forward/sleeve/<UTC timestamp>.json`, never overwriting, so the monthly record survives artifact expiry.
 - **Sleeve evidence verified:** run `45821478418` wrote `forward-evidence/forward/sleeve/2026-11-26T1239Z.json`.
 - **Session summary 2026-11-26:** PRs #266–#271 merged, all through the ruleset with green checks. First pre-registered pass (drawdown control, 2005–2016). Paper sleeve executor built and dry-run validated on real data. T06 repetition corrected. Progress **44%** (unchanged by the executor; it is code, the evidence comes once approved).
+
+### 2026-12-03 — Note from MDV PS (Jefe Maestro), Handoff-only (authorized by Marco)
+No code, workflow, configuration or progress estimate was changed. Source: `marcodurzov/mdv-ps-jefe-maestro` (Handoff §32–37).
+
+**Context changes**
+- The account's GitHub Actions billing was restored on 2026-12-02. This repo is public, so standard Actions minutes are free here. MDV PS (private) uses ~20% of the 2,000 min/month private budget.
+- Marco's long-term plan: independent engines (lotteries, Rocket Bet, Rocket Trader, more later) feeding one future subscription platform, "MDV Predictive Systems".
+
+**Common signal contract `mdv-signal-v1` (proposed for adoption here)**
+- Spec: `docs/MDV_SIGNAL_CONTRACT.md` (MDV PS). Stdlib-only reference implementation: `core/system/mdv_signal.py`, copyable as is.
+- Each engine writes `results/signals/latest.json` (current) and an append-only, sealed `results/signals/ledger.jsonl` (track record; first version of a `signal_id` is authoritative; outcomes as `mdv-outcome-v1` lines).
+- `evidence.status`: `VALIDATED` / `DESCRIPTIVE` / `EXPLORATORY`. The validator rejects BUY/SELL/PLAY/BET from `EXPLORATORY`. This matches this repo's REJECT / RESEARCH_ONLY / PAPER_CANDIDATE states and LIVE block. Suggested mapping: RESEARCH_ONLY → EXPLORATORY + WATCH; PAPER_CANDIDATE sleeve rebalances → DESCRIPTIVE + INFO until a pre-registered forward gate passes.
+
+**Transferable findings (hypotheses / suggestions, not approvals)**
+| # | Finding in MDV PS | Suggested use here |
+|---|---|---|
+| F1 | Minimum detectable effect before judging: 82 real draws can only detect ≥4% relative edges | For strategies, t ≈ Sharpe·√years: a true Sharpe 0.5 needs ~31 years of independent data to reach t = 2.8 (80% power, α 0.05). Write the MDE into each pre-registration so short samples are never read as evidence |
+| F2 | Anytime-valid monitoring with e-values (betting martingale, promote only if wealth ≥ 1/α) lets forward results be checked daily without inflating false positives | Forward shadow / Paper sleeve evidence log. Code: `core/system/component_learner.py` on MDV PS research branch |
+| F3 | Pre-registered integrity monitor (10 tests, Holm α 0.01): permutation tests and Poisson regression with offset | Data-feed integrity (stale/duplicated bars, FX gaps, corporate-action jumps) as a fail-closed pre-trade check. Code: `core/system/integrity_monitor.py` |
+| F4 | Self-verifying parsers: accept a document only if internal totals reconcile; never guess | Broker/ledger reconciliation and official macro ingestion |
+| F5 | Column-semantics trap: in Mexico's lottery CSVs the BOLSA of row t belongs to draw t+1 (found only by cross-checking an independent field) | Cross-check every timestamp convention (close definition, FX fixing time) against an independent source |
+| F6 | Exhaustive component attribution (24 components × 3 games, 0/72 survive Holm) reached the honest ceiling quickly | Cheap attribution of each signal ingredient before adding complexity |
+| F7 | Value comes from structure (expected value, costs, crowd behaviour), not from out-predicting efficient markets | Prioritize cost/turnover reduction and risk control over alpha models, consistent with §3 Research |
+
+**Rules from MDV PS worth adopting (if Marco agrees)**
+1. Pre-register with timestamp before computing outcomes.
+2. Report a weighted global progress % by area plus a "Tasks for Marco" section with their weight in every reply.
+3. Never insert data manually into official histories; fail closed.
+4. Legal review before charging for signals: in Mexico, individualized investment recommendations require registration as *asesor en inversiones* with the CNBV (LMV art. 225).
