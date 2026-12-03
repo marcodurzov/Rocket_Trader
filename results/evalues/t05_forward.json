@@ -1,0 +1,39 @@
+{
+  "h0": "rule excess return over equal weight <= 0 (net 2x cost)",
+  "interpretation": "e-value = evidence multiplier against H0; 1 = no evidence; >= threshold = significant at 5% (family of 5), valid at any stopping time",
+  "monitor": "t05-forward-evalue-v0.1",
+  "records": 2,
+  "rules": {
+    "dual_momentum_top3_12_1": {
+      "e_value": 0.9999,
+      "mean_excess_bps": -0.7,
+      "months": 1,
+      "reject_h0": false
+    },
+    "inverse_vol_63d": {
+      "e_value": 1.0035,
+      "mean_excess_bps": 35.5,
+      "months": 1,
+      "reject_h0": false
+    },
+    "sma210_trend_equal_weight": {
+      "e_value": 1.0118,
+      "mean_excess_bps": 117.9,
+      "months": 1,
+      "reject_h0": false
+    },
+    "sma210_trend_inverse_vol": {
+      "e_value": 1.0107,
+      "mean_excess_bps": 107.4,
+      "months": 1,
+      "reject_h0": false
+    },
+    "vol_target_equal_weight_10pct": {
+      "e_value": 1.0041,
+      "mean_excess_bps": 40.8,
+      "months": 1,
+      "reject_h0": false
+    }
+  },
+  "threshold_e": 100.0
+}
