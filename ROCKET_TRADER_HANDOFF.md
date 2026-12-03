@@ -136,9 +136,9 @@ From 2026-11-22 progress uses this fixed rubric (weight × completion). The earl
 | Real Paper accounting evidence | 10% | 55% | 5.5 | First full-account reconciliation RECONCILED (cash, equity, fees, positions) against the real Paper account (run 45225687563, zero post-anchor activity); 6/6 historical fills matched; JNLC = simulator seed; weekend FX policy implemented |
 | Persistent deployment | 10% | 55% | 5.5 | Full procedure incl. cash anchor rehearsed on ARM64 = Oracle Ampere (runs 45222927425, 45225687563); Spanish step-by-step tutorial; host chosen (Oracle) but not yet provisioned |
 | Empirical execution costs | 10% | 15% | 1.5 | Quoted spreads measured for 8 ETFs + 3 crypto (run 45190318213); fees known; slippage/fills still need Paper |
-| Validated strategy edge | 25% | 25% | 6.25 | First pre-registered pass: SMA210 trend overlays pass the drawdown-control test on the independent 2005–2016 sample (run 45819942795), consistent with 2016–2026; no return edge; forward evidence pending; no approval |
+| Validated strategy edge | 25% | 32% | 8.0 | Two pre-registered risk passes: SMA210 drawdown control on independent 2005–2016 (run 45819942795) and T07 H1 — abnormal news predicts +36% next-day volatility (run 47121264474); no return/direction edge; forward e-value monitor running; no approval |
 | Sustained Paper operation + independent review | 15% | 0% | 0.0 | Not started |
-| **Total** | 100% | | **44%** | |
+| **Total** | 100% | | **46%** | |
 
 Raise a component only with recorded evidence. Documentation alone never raises it.
 
@@ -290,3 +290,4 @@ No code, workflow, configuration or progress estimate was changed. Source: `marc
   - **H2 drift FAILS** (+15 bps, Holm p = 0.28) and **H3 continuation FAILS** (+12 bps, p = 0.28): news attention does not tell the direction.
   - **Honest limits:** realized MDE was 34 bps (fewer events and higher σ than the 16 bps pre-registered estimate), so H2/H3 could only rule out drifts above ~34 bps. Only 0.43 items/symbol/day — Alpaca's free Benzinga feed is sparse. Abnormal-news days likely overlap earnings dates; incremental value beyond a known earnings calendar is untested.
   - **Allowed use (per pre-registration):** risk-reduction input only — e.g., do not open/enlarge positions in a symbol the day after abnormal news. Next step: a separate shadow pre-registration; no execution. Thresholds frozen; not to be re-tuned.
+- **Progress 44% → 46%** (strategy-edge component 25% → 32% for the T07 H1 risk pass). Remaining user-dependent share unchanged: deployment and the Paper-sleeve approval gate about 37 of the remaining 54 points.
