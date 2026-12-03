@@ -25,3 +25,7 @@ A forward period without a material market drawdown makes F1 uninformative; reco
 ## Limits
 
 12–24 monthly observations have low statistical power. A pass here is necessary but not sufficient for any Paper approval; costs, small-capital feasibility and an independent review are still required.
+
+## Addendum 2026-12-03 — anytime-valid monitor (supplementary, registered before any forward return was evaluated)
+
+`rocket_trader_evalue_monitor.py` adds a betting-martingale e-value per rule (H0: monthly excess return over equal weight, net of 2x cost, ≤ 0; mixture λ ∈ {0.5, 1, 1.5}; reject when E ≥ 5/0.05 = 100). It is valid at any stopping time, so it can be read every month. It does not change F1/F2 or their review dates.
