@@ -6,6 +6,8 @@ on:
     paths:
       - "rocket_trader_t05_forward_shadow.py"
       - "rocket_trader_t05_forward_shadow_test.py"
+      - "rocket_trader_evalue_monitor.py"
+      - "rocket_trader_evalue_monitor_test.py"
       - "rocket_trader_allocation_research_t05_v0_1.py"
       - ".github/workflows/rocket-trader-t05-forward-shadow.yml"
   schedule:
@@ -36,7 +38,7 @@ jobs:
           pip install -r requirements.txt -r requirements-alpaca.txt -r requirements-yahoo.txt
       - run: |
           python -m py_compile rocket_trader_t05_forward_shadow.py rocket_trader_t05_forward_shadow_test.py
-          python -m unittest -v rocket_trader_t05_forward_shadow_test.py
+          python -m unittest -v rocket_trader_t05_forward_shadow_test.py rocket_trader_evalue_monitor_test.py
 
   record:
     if: github.event_name != 'pull_request'
@@ -77,10 +79,12 @@ jobs:
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
           PYTHONPATH: ${{ github.workspace }}/code
         run: python code/rocket_trader_t05_forward_shadow.py --root evidence
+      - name: Update anytime-valid e-value monitor (MDV PS F2)
+        run: python code/rocket_trader_evalue_monitor.py --root evidence
       - name: Commit new record only
         run: |
           cd evidence
-          git add -A forward
+          git add -A forward results/evalues
           if git diff --cached --quiet; then
             echo "No new monthly record."
           else
