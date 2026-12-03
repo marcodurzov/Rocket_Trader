@@ -1,0 +1,50 @@
+name: Rocket Trader - T07 News Event Study v0.1
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "rocket_trader_news_event_study_t07_v0_1.py"
+      - "rocket_trader_news_event_study_t07_v0_1_test.py"
+      - ".github/workflows/rocket-trader-news-event-study-t07.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt -r requirements-alpaca.txt -r requirements-yahoo.txt
+      - run: python -m unittest -v rocket_trader_news_event_study_t07_v0_1_test.py
+
+  research:
+    if: github.event_name == 'workflow_dispatch'
+    needs: offline-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt -r requirements-alpaca.txt -r requirements-yahoo.txt
+      - name: Run pre-registered T07 (no orders, aggregate-only log)
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: python rocket_trader_news_event_study_t07_v0_1.py --output research_artifacts/t07.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rocket-trader-t07
+          path: research_artifacts/
+          retention-days: 90
